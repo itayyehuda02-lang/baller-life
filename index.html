@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101411">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BALLER LIFE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>BALLER LIFE</title>
+<style>
+:root{color-scheme:dark;--bg:#0d110f;--panel:#171e19;--line:#29352d;--green:#b7f36b;--muted:#9aa69d;--white:#f4f7f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom))}
+header{padding:28px 4px 18px}header small{color:var(--green);font-weight:800;letter-spacing:2px}h1{font-size:30px;margin:8px 0}h2{font-size:21px;margin:0 0 14px}p{color:var(--muted);line-height:1.5}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.4px}.statrow{display:flex;gap:10px}.stat{flex:1;background:#202a23;border-radius:13px;padding:12px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}button{font:inherit}input,textarea,select{width:100%;background:#0f1511;border:1px solid var(--line);border-radius:11px;color:var(--white);padding:12px;margin:6px 0 12px}textarea{min-height:75px}.primary{background:var(--green);color:#14200d;border:0;border-radius:12px;padding:13px 16px;font-weight:800;width:100%}.habit{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.habit:last-child{border:0}.habit input{width:20px;margin:0;accent-color:var(--green)}.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#141a16;border-top:1px solid var(--line);padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}.tabs button{background:none;border:0;color:var(--muted);font-size:11px;padding:6px}.tabs button.active{color:var(--green);font-weight:800}.tabs span{display:block;font-size:19px;margin-bottom:3px}.page{display:none}.page.active{display:block}.muted{color:var(--muted);font-size:13px}.entry{border-top:1px solid var(--line);padding:10px 0}.big{font-size:34px;font-weight:900;color:var(--green)}
+</style>
+</head>
+<body>
+<header><small>YOUR ATHLETE OS</small><h1>BALLER LIFE</h1><p>Build your game. Build your habits. Become your best.</p></header>
+<main>
+<section id="today" class="page active">
+<div class="panel"><div class="eyebrow">TODAY'S MISSION</div><h2>Win the day.</h2><p>Focus on consistent progress, smart work and recovery. Your plan should fit around team practices and games.</p><div class="statrow"><div class="stat"><b id="doneCount">0/5</b><span>Daily habits</span></div><div class="stat"><b id="waterCount">0</b><span>Glasses of water</span></div></div></div>
+<div class="panel"><h2>Daily habits</h2><div id="habits"></div></div>
+<div class="panel"><h2>Today's focus</h2><textarea id="focus" placeholder="One thing I want to do well today..."></textarea><button class="primary" onclick="saveText('focus')">Save focus</button></div>
+</section>
+<section id="training" class="page"><div class="panel"><div class="eyebrow">TRAINING LOG</div><h2>Train with purpose</h2><p>Log skill work and team sessions. Keep extra work manageable around your basketball schedule.</p><label>Session type</label><select id="sessionType"><option>Team practice</option><option>Ball handling</option><option>Shooting</option><option>Finishing</option><option>Strength / athletic</option><option>Mobility / recovery</option><option>Game</option></select><label>What did you work on?</label><textarea id="sessionNotes" placeholder="Drills, reps, decisions, what improved..."></textarea><button class="primary" onclick="addTraining()">Save session</button><div id="trainingList"></div></div></section>
+<section id="fuel" class="page"><div class="panel"><div class="eyebrow">FUEL & HYDRATION</div><h2>Fuel your day</h2><p>Eat regular balanced meals and snacks. Include carbohydrates for energy, protein for growth and recovery, and fruit or vegetables. No calorie counting.</p><button class="primary" onclick="addWater()">＋ Add a glass of water</button><h2 style="margin-top:20px">Food notes</h2><textarea id="foodNotes" placeholder="Meals and snacks that helped you feel energized..."></textarea><button class="primary" onclick="saveText('foodNotes')">Save food notes</button></div></section>
+<section id="recovery" class="page"><div class="panel"><div class="eyebrow">RECOVERY CHECK-IN</div><h2>Listen to your body</h2><label>Sleep last night (hours)</label><input id="sleep" type="number" min="0" max="14" step=".5" placeholder="e.g. 9"><label>Energy today</label><select id="energy"><option>Good</option><option>Okay</option><option>Low</option></select><label>Any pain or discomfort?</label><select id="pain"><option>None</option><option>Mild</option><option>Moderate</option><option>Significant</option></select><button class="primary" onclick="saveRecovery()">Save check-in</button><p class="muted">If pain is significant, worsening, or affects movement, tell a parent/guardian and coach and get appropriate medical advice.</p><div id="recoverySaved"></div></div></section>
+<section id="progress" class="page"><div class="panel"><div class="eyebrow">GAME DAY DATA</div><h2>Track your progress</h2><label>Points</label><input id="points" type="number" min="0" placeholder="0"><label>Assists</label><input id="assists" type="number" min="0" placeholder="0"><label>Rebounds</label><input id="rebounds" type="number" min="0" placeholder="0"><label>Minutes</label><input id="minutes" type="number" min="0" placeholder="0"><label>One thing I did well</label><textarea id="gameNote" placeholder="A good decision, defensive stop, pass, finish..."></textarea><button class="primary" onclick="saveGame()">Save game</button><div id="gameList"></div></div></section>
+</main>
+<nav class="tabs"><button class="active" data-page="today" onclick="showPage('today',this)"><span>⌂</span>Today</button><button data-page="training" onclick="showPage('training',this)"><span>🏀</span>Training</button><button data-page="fuel" onclick="showPage('fuel',this)"><span>＋</span>Fuel</button><button data-page="recovery" onclick="showPage('recovery',this)"><span>♡</span>Recovery</button><button data-page="progress" onclick="showPage('progress',this)"><span>↗</span>Progress</button></nav>
+<script>
+const defaults=['Drink water regularly','Eat regular balanced meals','Do my planned basketball work','Mobility or gentle recovery','Prepare for tomorrow and get enough sleep'];
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function renderHabits(){let state=get('habits',{});$('habits').innerHTML=defaults.map((x,i)=>`<label class="habit"><input type="checkbox" ${state[i]?'checked':''} onchange="toggleHabit(${i},this.checked)"><span>${x}</span></label>`).join('');$('doneCount').textContent=Object.values(state).filter(Boolean).length+'/5'}
+function toggleHabit(i,v){let s=get('habits',{});s[i]=v;set('habits',s);renderHabits()}
+function addWater(){let n=get('water',0)+1;set('water',n);$('waterCount').textContent=n}
+function saveText(id){set(id,$(id).value)}
+function addTraining(){let a=get('training',[]);a.unshift({type:$('sessionType').value,notes:$('sessionNotes').value,date:new Date().toLocaleDateString()});set('training',a);$('sessionNotes').value='';renderTraining()}
+function renderTraining(){$('trainingList').innerHTML=get('training',[]).map(x=>`<div class="entry"><b>${x.type}</b> <span class="muted">${x.date}</span><p>${escapeHtml(x.notes)}</p></div>`).join('')}
+function saveRecovery(){let r={sleep:$('sleep').value,energy:$('energy').value,pain:$('pain').value};set('recovery',r);$('recoverySaved').textContent='Check-in saved.'}
+function saveGame(){let a=get('games',[]);a.unshift({date:new Date().toLocaleDateString(),points:$('points').value,assists:$('assists').value,rebounds:$('rebounds').value,minutes:$('minutes').value,note:$('gameNote').value});set('games',a);renderGames()}
+function renderGames(){$('gameList').innerHTML=get('games',[]).map(x=>`<div class="entry"><b>${x.date}</b><p>${x.points||0} PTS · ${x.assists||0} AST · ${x.rebounds||0} REB · ${x.minutes||0} MIN</p><p>${escapeHtml(x.note)}</p></div>`).join('')}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===btn))}
+$('focus').value=get('focus','');$('foodNotes').value=get('foodNotes','');$('waterCount').textContent=get('water',0);renderHabits();renderTraining();renderGames();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
