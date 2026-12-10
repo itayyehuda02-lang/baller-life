@@ -1,2 +1,0 @@
-BALLER LIFE PWA
-Upload index.html, manifest.webmanifest, sw.js, and icon.svg to the root of a GitHub repository. Enable GitHub Pages from main / (root). Open the published HTTPS URL in Safari and use Share > Add to Home Screen. Personal entries are stored locally in this browser; clearing site data may erase them. Do not store sensitive information.
